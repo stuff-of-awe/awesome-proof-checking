@@ -31,6 +31,22 @@ Choose one proof producer and an independent checker, identify the certificate f
 
 ## Assurance and interoperability
 
+Resource review, 8 December 2026.
+
+| System | Input and checking boundary | Evidence to retain |
+| --- | --- | --- |
+| [SMTCoq](https://github.com/smtcoq/smtcoq) | A supported external SAT/SMT solver supplies a witness to checkers formalised in Rocq. | Record the supported theories, witness translation and exact Rocq assumptions. |
+| [MetaRocq](https://github.com/MetaRocq/metarocq) | Verified type checking and erasure operate on specified representations of Rocq terms. | Cite the metatheorem and its well-formedness assumptions when describing an extracted checker. |
+| [Lean4Lean](https://github.com/digama0/lean4lean) | A second Lean kernel implementation checks Lean declarations. Its derivation from the original design matters when assessing independence. | Record export format, versions and the particular metatheory result used. |
+| [nanoda](https://github.com/ammkrn/nanoda_lib) | A Rust implementation checks declarations supplied through a Lean export. | Identify the exporter, supported kernel features, environment and treatment of axioms. |
+| [Candle](https://cakeml.org/candle/) | The HOL4 proof connects the CakeML implementation of a HOL Light-style prover to soundness of the theorems it prints through its certified interface. | Cite the executable theorem and its machine and output assumptions. |
+| [CakeML certificate checkers](https://cakeml.org/checkers.html) | Individual implementations have verification results for particular formats. The LPR checker consumes a formula and a clausal witness. | Name the checker, theorem, producer, format and concrete artifact in any replay claim. |
+| [Carcara](https://github.com/ufmg-smite/carcara) | The checker reads Alethe proofs from SMT solvers. | Record the supported rules and any holes, elaboration or options affecting acceptance. |
+| [GRAT](https://satcompetition.github.io/2024/downloads/checkers/grat.pdf) | A certificate-generation phase feeds the formally verified GRAT checker for SAT/UNSAT evidence. | Record the problem transformation, certificate files, checker revision and theorem boundary. |
+| [VeriPB](https://veripb.org/) and [CakePB](https://cakeml.org/checkers.html) | Pseudo-Boolean proof production, elaboration and verified checking can use different programs. | Name the proof format/version and whether the CakePB stage ran on the specific proof. |
+
+One estate run supplies a concrete replay. BoJ invoked the pinned CakeML LPR checker on the upstream CNF and witness. The test then removed the final inference and checked that the public routes returned a rejection. This establishes the two observed outcomes for that build. The scope of the checker theorem and the behaviour of the service around it require separate evidence. [Pinned checker and fixture](https://github.com/tanyongkiam/cake_lpr/tree/033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2) · [Replay script](https://github.com/stuff-of-awe/boj-server-cartridges/blob/a47c397bc48f92ece4cb1b6b391f1c9f9596c063/cartridges/domains/formal-verification/proof-mcp/tests/public-lpr.sh) · [Hosted run](https://github.com/stuff-of-awe/boj-server-cartridges/actions/runs/46415079452)
+
 Never treat verified compilation alone as checker correctness. Record accepted input, trusted parser, theorem statement, execution semantics, and whether outputs were independently replayed.
 
 ## Scope and upstream survey
